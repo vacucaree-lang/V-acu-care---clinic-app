@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>V-Acu-Care Clinic App</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #f0f4f8;
+            color: #333;
+            padding: 20px;
+        }
+        header {
+            background-color: #0d9488;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        header h1 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+        header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .card {
+            background: white;
+            padding: 20px 15px;
+            border-radius: 10px;
+            text-align: center;
+            text-decoration: none;
+            color: #1e293b;
+            font-weight: 600;
+            font-size: 15px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.06);
+            transition: transform 0.2s, box-shadow 0.2s;
+            border-bottom: 4px solid #0d9488;
+        }
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.12);
+            background-color: #f8fafc;
+        }
+        .icon {
+            font-size: 28px;
+            display: block;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>V-Acu-Care Clinic</h1>
+        <p>Acupuncture & TCM Management System</p>
+    </header>
+
+    <div class="dashboard-grid">
+        <a href="#dashboard" class="card"><span class="icon">🩺</span>Doctor Dashboard</a>
+        <a href="#appointment" class="card"><span class="icon">📅</span>Appointment</a>
+        <a href="#acupuncture" class="card"><span class="icon">📍</span>Acupuncture Point</a>
+        <a href="#meridian" class="card"><span class="icon">🧘</span>Meridian Chart</a>
+        <a href="#tcm" class="card"><span class="icon">☯️</span>TCM Pattern</a>
+        <a href="#website" class="card"><span class="icon">🌐</span>Clinic Website</a>
+        <a href="#history" class="card"><span class="icon">📋</span>Patient History</a>
+        <a href="#casepaper" class="card"><span class="icon">📝</span>Case Paper</a>
+        <a href="#payments" class="card"><span class="icon">💳</span>Fees & UPI Payments</a>
+        <a href="#marketing" class="card"><span class="icon">📢</span>Marketing</a>
+    </div>
+
+</body>
+</html>
