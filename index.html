@@ -1,89 +1,412 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>V-Acu-Care Clinic App</title>
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-        body {
-            background-color: #f0f4f8;
-            color: #333;
-            padding: 20px;
-        }
-        header {
-            background-color: #0d9488;
-            color: white;
-            padding: 20px;
-            text-align: center;
-            border-radius: 12px;
-            margin-bottom: 24px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-        }
-        header h1 {
-            font-size: 24px;
-            margin-bottom: 5px;
-        }
-        header p {
-            font-size: 14px;
-            opacity: 0.9;
-        }
-        .dashboard-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 15px;
-            max-width: 800px;
-            margin: 0 auto;
-        }
-        .card {
-            background: white;
-            padding: 20px 15px;
-            border-radius: 10px;
-            text-align: center;
-            text-decoration: none;
-            color: #1e293b;
-            font-weight: 600;
-            font-size: 15px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.06);
-            transition: transform 0.2s, box-shadow 0.2s;
-            border-bottom: 4px solid #0d9488;
-        }
-        .card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 6px 12px rgba(0,0,0,0.12);
-            background-color: #f8fafc;
-        }
-        .icon {
-            font-size: 28px;
-            display: block;
-            margin-bottom: 10px;
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <link rel="icon" href="data:,">
+  <title>Clinic Departments | CarePoint</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17233c;
+      --muted: #71809a;
+      --line: #e7ebf2;
+      --paper: #fff;
+      --canvas: #f5f7fb;
+      --blue: #3867e8;
+      --blue-dark: #2854cc;
+      --blue-soft: #edf2ff;
+      --green: #23845c;
+      --green-soft: #e8f6ef;
+      --red: #c84b54;
+      --red-soft: #fff0f0;
+      --shadow: 0 12px 32px rgb(34 54 91 / 7%);
+    }
+
+    * { box-sizing: border-box; }
+    .visually-hidden {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font: 15px/1.5 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    .app-shell { min-height: 100vh; }
+    .topbar {
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 max(28px, calc((100vw - 1200px) / 2));
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-size: 17px; font-weight: 750; letter-spacing: -.3px; }
+    .brand-mark {
+      width: 38px; height: 38px; display: grid; place-items: center;
+      color: #fff; background: var(--blue); border-radius: 12px;
+      font-size: 22px; font-weight: 500;
+    }
+    .topbar-right { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 13px; }
+    .avatar {
+      width: 34px; height: 34px; display: grid; place-items: center;
+      border-radius: 50%; background: #e6ecfb; color: #3558a7; font-weight: 700;
+    }
+    main { width: min(1200px, calc(100% - 48px)); margin: 36px auto 60px; }
+    .heading-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 26px; }
+    .eyebrow { color: var(--blue); font-size: 11px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; }
+    h1 { margin: 5px 0 4px; font-size: clamp(26px, 4vw, 34px); line-height: 1.2; letter-spacing: -1.1px; }
+    .subtitle { margin: 0; color: var(--muted); }
+    .primary-button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      min-height: 44px; padding: 0 17px; border: 0; border-radius: 9px;
+      background: var(--blue); color: #fff; font-weight: 700;
+      box-shadow: 0 5px 12px rgb(56 103 232 / 18%);
+      transition: background .15s, transform .15s;
+    }
+    .primary-button:hover { background: var(--blue-dark); transform: translateY(-1px); }
+    .primary-button:focus-visible, .secondary-button:focus-visible, .icon-button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 3px solid rgb(56 103 232 / 25%); outline-offset: 2px;
+    }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 25px; }
+    .stat-card {
+      display: flex; align-items: center; gap: 15px; padding: 19px 21px;
+      background: var(--paper); border: 1px solid var(--line); border-radius: 12px;
+    }
+    .stat-icon { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 12px; background: var(--blue-soft); color: var(--blue); font-size: 19px; }
+    .stat-card:nth-child(2) .stat-icon { background: var(--green-soft); color: var(--green); }
+    .stat-card:nth-child(3) .stat-icon { background: #fff4e8; color: #bd7523; }
+    .stat-label { color: var(--muted); font-size: 12px; font-weight: 600; }
+    .stat-value { margin-top: 2px; font-size: 24px; font-weight: 750; line-height: 1.2; letter-spacing: -.6px; }
+    .panel { overflow: hidden; background: var(--paper); border: 1px solid var(--line); border-radius: 13px; box-shadow: var(--shadow); }
+    .panel-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 19px 22px; border-bottom: 1px solid var(--line); }
+    .panel-title { margin: 0; font-size: 16px; font-weight: 750; }
+    .panel-count { margin-left: 7px; color: var(--muted); font-size: 12px; font-weight: 500; }
+    .search-wrap { position: relative; width: min(300px, 50%); }
+    .search-wrap span { position: absolute; top: 50%; left: 12px; transform: translateY(-50%); color: #8d99ad; }
+    .search-input { width: 100%; height: 39px; padding: 0 12px 0 36px; border: 1px solid var(--line); border-radius: 8px; background: #fbfcfe; color: var(--ink); }
+    .table-scroll { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    thead { background: #fafbfd; }
+    th { padding: 12px 20px; color: #8190a7; font-size: 10px; font-weight: 750; letter-spacing: .8px; text-transform: uppercase; white-space: nowrap; }
+    td { padding: 15px 20px; border-top: 1px solid #eef1f5; color: #45536b; font-size: 13px; vertical-align: middle; }
+    tbody tr:hover { background: #fcfdff; }
+    .department-cell { display: flex; align-items: center; gap: 12px; min-width: 190px; }
+    .dept-avatar { width: 38px; height: 38px; flex: 0 0 38px; display: grid; place-items: center; border-radius: 11px; background: var(--blue-soft); color: var(--blue); font-size: 18px; }
+    .dept-name { color: var(--ink); font-size: 13px; font-weight: 700; }
+    .dept-sub { margin-top: 2px; color: #8a96aa; font-size: 11px; }
+    .status { display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px; border-radius: 999px; background: var(--green-soft); color: var(--green); font-size: 11px; font-weight: 700; }
+    .status::before { width: 6px; height: 6px; border-radius: 50%; background: currentColor; content: ""; }
+    .status.inactive { background: #f0f2f5; color: #78849a; }
+    .actions-cell { text-align: right; white-space: nowrap; }
+    .icon-button { width: 34px; height: 34px; display: inline-grid; place-items: center; border: 1px solid transparent; border-radius: 8px; background: transparent; color: #8793a7; }
+    .icon-button:hover { border-color: #f5d9db; background: var(--red-soft); color: var(--red); }
+    .empty-state { padding: 55px 20px; text-align: center; }
+    .empty-icon { width: 54px; height: 54px; display: grid; place-items: center; margin: 0 auto 13px; border-radius: 16px; background: var(--blue-soft); color: var(--blue); font-size: 25px; }
+    .empty-state h3 { margin: 0 0 5px; font-size: 15px; }
+    .empty-state p { margin: 0; color: var(--muted); font-size: 13px; }
+    .table-footer { padding: 13px 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+    dialog { width: min(520px, calc(100% - 32px)); max-height: min(90vh, 760px); padding: 0; overflow: auto; border: 0; border-radius: 15px; color: var(--ink); box-shadow: 0 24px 80px rgb(20 35 65 / 25%); }
+    dialog::backdrop { background: rgb(18 29 49 / 48%); backdrop-filter: blur(2px); }
+    .dialog-head { display: flex; align-items: flex-start; justify-content: space-between; padding: 22px 24px 17px; border-bottom: 1px solid var(--line); }
+    .dialog-head h2 { margin: 0; font-size: 19px; letter-spacing: -.4px; }
+    .dialog-head p { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
+    .close-button { width: 30px; height: 30px; border: 0; border-radius: 7px; background: transparent; color: var(--muted); font-size: 21px; line-height: 1; }
+    .close-button:hover { background: #f1f3f7; }
+    form { padding: 20px 24px 22px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { color: #45536b; font-size: 12px; font-weight: 700; }
+    .field input, .field select, .field textarea { width: 100%; padding: 10px 11px; border: 1px solid #dfe4ed; border-radius: 8px; background: #fff; color: var(--ink); }
+    .field input, .field select { height: 41px; }
+    .field textarea { min-height: 76px; resize: vertical; }
+    .field input::placeholder, .field textarea::placeholder { color: #a4adbb; }
+    .form-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
+    .secondary-button { min-height: 40px; padding: 0 15px; border: 1px solid #dfe4ed; border-radius: 8px; background: #fff; color: #53617a; font-weight: 650; }
+    .secondary-button:hover { background: #f7f8fb; }
+    .form-actions .primary-button { min-height: 40px; }
+    .toast {
+      position: fixed; right: 24px; bottom: 24px; z-index: 5;
+      max-width: min(390px, calc(100vw - 48px)); padding: 12px 16px;
+      border-radius: 9px; background: #233451; color: #fff; box-shadow: 0 8px 26px rgb(20 35 65 / 20%);
+      font-size: 13px; opacity: 0; transform: translateY(8px); pointer-events: none; transition: .2s;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .storage-warning { display: none; margin: -10px 0 18px; padding: 11px 14px; border: 1px solid #f1d59d; border-radius: 8px; background: #fff8e9; color: #735318; font-size: 12px; }
+    .storage-warning.visible { display: block; }
+    @media (max-width: 760px) {
+      .topbar { height: 62px; padding: 0 20px; }
+      .topbar-right .user-label { display: none; }
+      main { width: min(100% - 32px, 600px); margin-top: 27px; }
+      .heading-row { align-items: flex-start; flex-direction: column; }
+      .heading-row .primary-button { align-self: stretch; }
+      .stats { grid-template-columns: 1fr; gap: 10px; }
+      .stat-card { padding: 14px 16px; }
+      .stat-value { font-size: 21px; }
+      .panel-toolbar { align-items: flex-start; flex-direction: column; }
+      .search-wrap { width: 100%; }
+      th, td { padding-right: 14px; padding-left: 14px; }
+    }
+    @media (max-width: 440px) {
+      .brand { font-size: 15px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+      .dialog-head, form { padding-right: 18px; padding-left: 18px; }
+    }
+  </style>
 </head>
 <body>
-
-    <header>
-        <h1>V-Acu-Care Clinic</h1>
-        <p>Acupuncture & TCM Management System</p>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand"><div class="brand-mark" aria-hidden="true">+</div><span>CarePoint <span style="color:#8a96aa;font-weight:500">Clinic</span></span></div>
+      <div class="topbar-right"><span class="user-label">Department Administration</span><span class="avatar" aria-hidden="true">CA</span></div>
     </header>
 
-    <div class="dashboard-grid">
-        <a href="#dashboard" class="card"><span class="icon">🩺</span>Doctor Dashboard</a>
-        <a href="#appointment" class="card"><span class="icon">📅</span>Appointment</a>
-        <a href="#acupuncture" class="card"><span class="icon">📍</span>Acupuncture Point</a>
-        <a href="#meridian" class="card"><span class="icon">🧘</span>Meridian Chart</a>
-        <a href="#tcm" class="card"><span class="icon">☯️</span>TCM Pattern</a>
-        <a href="#website" class="card"><span class="icon">🌐</span>Clinic Website</a>
-        <a href="#history" class="card"><span class="icon">📋</span>Patient History</a>
-        <a href="#casepaper" class="card"><span class="icon">📝</span>Case Paper</a>
-        <a href="#payments" class="card"><span class="icon">💳</span>Fees & UPI Payments</a>
-        <a href="#marketing" class="card"><span class="icon">📢</span>Marketing</a>
-    </div>
+    <main>
+      <section class="heading-row" aria-labelledby="page-title">
+        <div>
+          <div class="eyebrow">Clinic operations</div>
+          <h1 id="page-title">Departments</h1>
+          <p class="subtitle">Manage your clinic teams, locations, and capacity.</p>
+        </div>
+        <button class="primary-button" id="open-add" type="button"><span aria-hidden="true">＋</span> Add department</button>
+      </section>
 
+      <div class="storage-warning" id="storage-warning" role="status"></div>
+
+      <section class="stats" aria-label="Department overview">
+        <article class="stat-card"><div class="stat-icon" aria-hidden="true">▦</div><div><div class="stat-label">Total departments</div><div class="stat-value" id="total-count">0</div></div></article>
+        <article class="stat-card"><div class="stat-icon" aria-hidden="true">✓</div><div><div class="stat-label">Active departments</div><div class="stat-value" id="active-count">0</div></div></article>
+        <article class="stat-card"><div class="stat-icon" aria-hidden="true">⌂</div><div><div class="stat-label">Total beds</div><div class="stat-value" id="beds-count">0</div></div></article>
+      </section>
+
+      <section class="panel" aria-labelledby="list-title">
+        <div class="panel-toolbar">
+          <div><h2 class="panel-title" id="list-title" style="display:inline">All departments</h2><span class="panel-count" id="result-count"></span></div>
+          <label class="search-wrap"><span aria-hidden="true">⌕</span><input id="search" class="search-input" type="search" placeholder="Search departments..." aria-label="Search departments"></label>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Department</th><th>Department lead</th><th>Location</th><th>Contact</th><th>Beds</th><th>Status</th><th><span class="visually-hidden">Actions</span></th></tr></thead>
+            <tbody id="department-rows"></tbody>
+          </table>
+          <div class="empty-state" id="empty-state" hidden>
+            <div class="empty-icon" aria-hidden="true">▦</div>
+            <h3 id="empty-title">No departments yet</h3>
+            <p id="empty-message">Add your first department to get started.</p>
+          </div>
+        </div>
+        <div class="table-footer" id="table-footer"></div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="department-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-head">
+      <div><h2 id="dialog-title">Add department</h2><p>Enter the details for this clinic department.</p></div>
+      <button class="close-button" id="close-dialog" type="button" aria-label="Close dialog">×</button>
+    </div>
+    <form id="department-form">
+      <div class="form-grid">
+        <div class="field full"><label for="department-name">Department name <span aria-hidden="true">*</span></label><input id="department-name" name="name" required maxlength="60" placeholder="e.g. Cardiology"></div>
+        <div class="field"><label for="department-lead">Department lead</label><input id="department-lead" name="lead" maxlength="60" placeholder="e.g. Dr. Maya Chen"></div>
+        <div class="field"><label for="department-location">Location</label><input id="department-location" name="location" maxlength="80" placeholder="e.g. Building A, Floor 2"></div>
+        <div class="field"><label for="department-phone">Contact number</label><input id="department-phone" name="phone" type="tel" maxlength="30" placeholder="e.g. (555) 010-1234"></div>
+        <div class="field"><label for="department-beds">Bed capacity</label><input id="department-beds" name="beds" type="number" min="0" max="9999" value="0" inputmode="numeric"></div>
+        <div class="field"><label for="department-status">Status</label><select id="department-status" name="status"><option value="Active">Active</option><option value="Inactive">Inactive</option></select></div>
+        <div class="field full"><label for="department-description">Notes</label><textarea id="department-description" name="description" maxlength="240" placeholder="Optional notes about this department"></textarea></div>
+      </div>
+      <div class="form-actions"><button class="secondary-button" id="cancel-dialog" type="button">Cancel</button><button class="primary-button" type="submit">Add department</button></div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      const STORAGE_KEY = "carepoint.departments.v1";
+      const samples = [
+        { id: "sample-1", name: "Cardiology", lead: "Dr. Maya Chen", location: "Building A · Floor 2", phone: "(555) 010-1200", beds: 18, status: "Active", description: "" },
+        { id: "sample-2", name: "Family Medicine", lead: "Dr. James Wilson", location: "Building A · Floor 1", phone: "(555) 010-1201", beds: 12, status: "Active", description: "" },
+        { id: "sample-3", name: "Pediatrics", lead: "Dr. Aisha Patel", location: "Building B · Floor 1", phone: "(555) 010-1202", beds: 10, status: "Active", description: "" },
+        { id: "sample-4", name: "Radiology", lead: "Dr. Ethan Brooks", location: "Building B · Floor 2", phone: "(555) 010-1203", beds: 6, status: "Active", description: "" },
+        { id: "sample-5", name: "Dermatology", lead: "Dr. Sofia Martinez", location: "Building A · Floor 3", phone: "(555) 010-1204", beds: 4, status: "Inactive", description: "" }
+      ];
+      const rows = document.getElementById("department-rows");
+      const emptyState = document.getElementById("empty-state");
+      const dialog = document.getElementById("department-dialog");
+      const form = document.getElementById("department-form");
+      const search = document.getElementById("search");
+      const storageWarning = document.getElementById("storage-warning");
+      let departments = loadDepartments();
+      let toastTimer;
+
+      function loadDepartments() {
+        try {
+          const stored = localStorage.getItem(STORAGE_KEY);
+          if (stored === null) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(samples));
+            return samples;
+          }
+          const parsed = JSON.parse(stored);
+          if (!Array.isArray(parsed)) throw new Error("Saved department data is not a list.");
+          return parsed.filter(item =>
+            item && typeof item.id === "string" && typeof item.name === "string" &&
+            typeof item.lead === "string" && typeof item.location === "string" &&
+            typeof item.phone === "string" && Number.isFinite(Number(item.beds)) &&
+            (item.status === "Active" || item.status === "Inactive")
+          ).map(item => ({ ...item, beds: Number(item.beds) }));
+        } catch (error) {
+          showStorageWarning("Saved departments could not be loaded. Changes may not persist in this browser.");
+          return samples;
+        }
+      }
+
+      function saveDepartments() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(departments));
+          storageWarning.classList.remove("visible");
+        } catch (error) {
+          showStorageWarning("Could not save your changes to this browser. Check available storage and browser privacy settings.");
+        }
+      }
+
+      function showStorageWarning(message) {
+        storageWarning.textContent = message;
+        storageWarning.classList.add("visible");
+      }
+
+      function makeElement(tag, className, text) {
+        const element = document.createElement(tag);
+        if (className) element.className = className;
+        if (text !== undefined) element.textContent = text;
+        return element;
+      }
+
+      function render() {
+        const query = search.value.trim().toLocaleLowerCase();
+        const filtered = departments.filter(department =>
+          [department.name, department.lead, department.location, department.phone, department.status]
+            .some(value => value.toLocaleLowerCase().includes(query))
+        );
+        rows.replaceChildren();
+        filtered.forEach(department => {
+          const row = document.createElement("tr");
+          const departmentCell = makeElement("td");
+          const identity = makeElement("div", "department-cell");
+          const initials = department.name.trim().split(/\s+/).slice(0, 2).map(word => word[0]).join("").toUpperCase();
+          const mark = makeElement("div", "dept-avatar", initials || "?");
+          mark.setAttribute("aria-hidden", "true");
+          const details = makeElement("div");
+          details.append(makeElement("div", "dept-name", department.name));
+          if (department.description) details.append(makeElement("div", "dept-sub", department.description));
+          identity.append(mark, details);
+          departmentCell.append(identity);
+          row.append(departmentCell);
+          row.append(makeElement("td", "", department.lead || "—"));
+          row.append(makeElement("td", "", department.location || "—"));
+          row.append(makeElement("td", "", department.phone || "—"));
+          row.append(makeElement("td", "", String(department.beds)));
+          const statusCell = makeElement("td");
+          const status = makeElement("span", `status${department.status === "Inactive" ? " inactive" : ""}`, department.status);
+          statusCell.append(status);
+          row.append(statusCell);
+          const actions = makeElement("td", "actions-cell");
+          const deleteButton = makeElement("button", "icon-button", "⌫");
+          deleteButton.type = "button";
+          deleteButton.setAttribute("aria-label", `Delete ${department.name}`);
+          deleteButton.title = "Delete department";
+          deleteButton.addEventListener("click", () => deleteDepartment(department));
+          actions.append(deleteButton);
+          row.append(actions);
+          rows.append(row);
+        });
+
+        document.getElementById("total-count").textContent = String(departments.length);
+        document.getElementById("active-count").textContent = String(departments.filter(item => item.status === "Active").length);
+        document.getElementById("beds-count").textContent = departments.reduce((total, item) => total + item.beds, 0).toLocaleString();
+        document.getElementById("result-count").textContent = `${filtered.length} ${filtered.length === 1 ? "department" : "departments"}`;
+        document.getElementById("table-footer").textContent = `Showing ${filtered.length} of ${departments.length} departments`;
+        emptyState.hidden = filtered.length !== 0;
+        document.querySelector("table").hidden = filtered.length === 0;
+        document.getElementById("empty-title").textContent = departments.length && query ? "No matching departments" : "No departments yet";
+        document.getElementById("empty-message").textContent = departments.length && query
+          ? "Try a different search term."
+          : "Add your first department to get started.";
+      }
+
+      function showToast(message) {
+        const toast = document.getElementById("toast");
+        toast.textContent = message;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove("show"), 2800);
+      }
+
+      function deleteDepartment(department) {
+        if (!window.confirm(`Delete "${department.name}"? This cannot be undone.`)) return;
+        departments = departments.filter(item => item.id !== department.id);
+        saveDepartments();
+        render();
+        showToast(`${department.name} deleted.`);
+      }
+
+      document.getElementById("open-add").addEventListener("click", () => {
+        form.reset();
+        document.getElementById("department-beds").value = "0";
+        dialog.showModal();
+        document.getElementById("department-name").focus();
+      });
+      document.getElementById("close-dialog").addEventListener("click", () => dialog.close());
+      document.getElementById("cancel-dialog").addEventListener("click", () => dialog.close());
+      dialog.addEventListener("click", event => {
+        if (event.target === dialog) dialog.close();
+      });
+      form.addEventListener("submit", event => {
+        event.preventDefault();
+        if (!form.reportValidity()) return;
+        const values = new FormData(form);
+        const name = String(values.get("name")).trim();
+        if (!name) {
+          document.getElementById("department-name").setCustomValidity("Enter a department name.");
+          document.getElementById("department-name").reportValidity();
+          document.getElementById("department-name").setCustomValidity("");
+          return;
+        }
+        const duplicate = departments.some(item => item.name.toLocaleLowerCase() === name.toLocaleLowerCase());
+        if (duplicate) {
+          const nameInput = document.getElementById("department-name");
+          nameInput.setCustomValidity("A department with this name already exists.");
+          nameInput.reportValidity();
+          nameInput.addEventListener("input", () => nameInput.setCustomValidity(""), { once: true });
+          return;
+        }
+        departments.unshift({
+          id: window.crypto && crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}`,
+          name,
+          lead: String(values.get("lead")).trim(),
+          location: String(values.get("location")).trim(),
+          phone: String(values.get("phone")).trim(),
+          beds: Number(values.get("beds")) || 0,
+          status: String(values.get("status")),
+          description: String(values.get("description")).trim()
+        });
+        saveDepartments();
+        render();
+        dialog.close();
+        search.value = "";
+        showToast(`${name} added successfully.`);
+      });
+      search.addEventListener("input", render);
+
+      render();
+    })();
+  </script>
 </body>
 </html>
